@@ -1,2 +1,18 @@
+# Power BI local settings and cache
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Power BI temporary and backup files
+*.tmp
+*.bak
+*.log
+
+# Visual Studio Code settings
+.vscode/
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
