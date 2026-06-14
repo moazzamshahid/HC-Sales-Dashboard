@@ -1,0 +1,82 @@
+table Dim_Item
+	lineageTag: 40504f40-6d64-4f62-bcb6-eaeb9b1b582f
+
+	column 'Item Code'
+		dataType: string
+		lineageTag: 16b6a8e8-e2d0-455f-9792-1bb69fcbb044
+		summarizeBy: none
+		sourceColumn: Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		lineageTag: 8ecb6f80-b3c7-457e-adf5-ba874eb6dabb
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Sub Category'
+		dataType: string
+		lineageTag: fc03ebd3-7431-42e3-916c-859d53396824
+		summarizeBy: none
+		sourceColumn: Item Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Category'
+		dataType: string
+		lineageTag: 61be92e0-c33f-44da-a979-80027844ac90
+		summarizeBy: none
+		sourceColumn: Item Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Category'
+		dataType: string
+		lineageTag: 2369365a-e1ff-43a6-8acc-640d71499674
+		summarizeBy: none
+		sourceColumn: Inventory Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Sub Category'
+		dataType: string
+		lineageTag: cefb994c-d131-4656-9795-d4b0666bd8d1
+		summarizeBy: none
+		sourceColumn: Inventory Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: 3cfbca8e-1693-441e-ba56-9fc6dad4ed56
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Sub Category'
+		dataType: string
+		lineageTag: 150b2fc1-317b-474f-9080-b69791e06b79
+		summarizeBy: none
+		sourceColumn: Product Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Item = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)ITEM_CODE [Item Code],#(lf)ITEM_NAME [Item Name],#(lf)ITEM_NAME_ORIGINAL [Item Name Orignal],#(lf)ITEM_CATEGORY [Item Category],#(lf)ITEM_SUB_CATEGORY [Item Sub Category],#(lf)INVENTORY_CATEGORY [Inventory Category],#(lf)INVENTORY_SUB_CATEGORY [Inventory Sub Category],#(lf)PRODUCT_CATEGORY [Product Category],#(lf)PRODUCT_SUB_CATEGORY [Product Sub Category]#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Item Name Orignal", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Item Name Orignal"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Item Code"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

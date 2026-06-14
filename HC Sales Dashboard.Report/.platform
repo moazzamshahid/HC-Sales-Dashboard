@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HC Sales Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9bd4ab0e-7d77-4539-834e-e2824ced50b2"
+  }
+}

@@ -1,0 +1,66 @@
+table RLS_Finance
+	lineageTag: ace0ef90-d3e9-4160-a96b-fada5af83999
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1998a4c2-102e-4215-8f05-c67af14013b4
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Username
+		dataType: string
+		lineageTag: 48ff2cc8-cce8-481e-8c91-f73eadbce565
+		summarizeBy: none
+		sourceColumn: Username
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ledger_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: bba90a0d-28a2-4261-86da-95c6753f5b31
+		summarizeBy: count
+		sourceColumn: Ledger_Key
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Addition_Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cb8fb231-7d50-4687-9abc-41e8fc90c785
+		summarizeBy: none
+		sourceColumn: Addition_Date
+
+		variation Variation
+			isDefault
+			relationship: 1ecd5f99-fbc6-417d-878f-7308c4d99339
+			defaultHierarchy: LocalDateTable_57f4ba13-5114-46f8-950e-576a79f47b83.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEDGER_NAME
+		dataType: string
+		lineageTag: 1f486ee0-1afb-4ea2-862f-5b5ee9e31da9
+		summarizeBy: none
+		sourceColumn: LEDGER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RLS_Finance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="SELECT #(lf)    R.*, #(lf)    CASE WHEN L.LEDGER_NAME = 'SAJA KSA SA' THEN 'Saudi Arabian Japanese Pharmaceutical Co. Ltd (SAJA)' ELSE L.LEDGER_NAME END AS LEDGER_NAME#(lf)FROM RLS_Finance R#(lf)LEFT JOIN Dim_FN_Ledger L #(lf)    ON R.Ledger_Key = L.LEDGER_KEY;"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Ledger_Key", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "f541d7188205461ad75b",
+  "position": {
+    "x": 603.77088701676212,
+    "y": 2621.9211023454945,
+    "z": 36000,
+    "height": 90.778097982708942,
+    "width": 291.0662824207493,
+    "tabOrder": 36000
+  },
+  "visualGroup": {
+    "displayName": "Group 1",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

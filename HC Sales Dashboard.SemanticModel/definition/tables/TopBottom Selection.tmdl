@@ -1,0 +1,35 @@
+table 'TopBottom Selection'
+	lineageTag: 321a4e44-360a-4f1d-a10c-b0b87a1f228e
+
+	column Selection
+		lineageTag: 37e32c6c-019c-45a9-8ba9-b70e83f04c7a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Selection]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 6ac7c9b7-9b36-47af-bccc-79b69f5a371c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TopBottom Selection' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Selection", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"Top", 1},
+				        {"Bottom", 2}
+				    }
+				)
+
+	annotation PBI_Id = aea30c667d5c47d693cb37a14fd662ca
+

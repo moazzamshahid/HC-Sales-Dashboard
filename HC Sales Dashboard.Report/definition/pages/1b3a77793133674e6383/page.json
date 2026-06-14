@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "1b3a77793133674e6383",
+  "displayName": "Full Data",
+  "displayOption": "FitToWidth",
+  "height": 3288,
+  "width": 1500,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'BG_Full Data temp 1500x4606.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "BG_Full_Data_temp_1500x4606830879131260335.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "43dc475f8e8073a055b0",
+      "target": "1415cf703500081d0021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "43dc475f8e8073a055b0",
+      "target": "1447c05d1e09a2705de7",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+table Fact_HC_Sales_Finance
+	lineageTag: 4332b49c-011a-4be8-bda3-13a02f3226ad
+
+	column Business
+		dataType: string
+		lineageTag: 624d6ef3-dd99-4fd9-9dfc-38f5704396fd
+		summarizeBy: none
+		sourceColumn: Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: 87cd77ac-95eb-4787-a532-a08e68cd937a
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 5945554c-0b38-4527-a887-d0be6ca6b8b7
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: acafdb4d-a025-4c46-a070-ee4ffe772b0a
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: 8441360c-cfc8-430c-84b5-ec15e9498242
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organization Code'
+		dataType: string
+		lineageTag: 65ab762b-d5cf-4ba3-92a1-63da6a6dab63
+		summarizeBy: none
+		sourceColumn: Organization Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchasing Category'
+		dataType: string
+		lineageTag: e45f93a8-46ae-41e1-8620-ba3de5b1d3cb
+		summarizeBy: none
+		sourceColumn: Purchasing Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trx Date'
+		dataType: dateTime
+		formatString: DD-MM-YYYY
+		lineageTag: b00ff87f-12f1-4589-a22c-554cf9a277ce
+		summarizeBy: none
+		sourceColumn: Trx Date
+
+		variation Variation
+			isDefault
+			relationship: f578270c-9c95-4f3e-8f21-063bf8bb584d
+			defaultHierarchy: LocalDateTable_2cca2c19-6efb-4028-93f8-d055a1a5e69b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Trx Number'
+		dataType: string
+		lineageTag: 059f9f8f-26d2-4d36-8138-28ab7fd6b128
+		summarizeBy: none
+		sourceColumn: Trx Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trx Type'
+		dataType: string
+		lineageTag: 0fd17f8b-312a-40c6-9460-61560a14c494
+		summarizeBy: none
+		sourceColumn: Trx Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UOM Code'
+		dataType: string
+		lineageTag: 2ecbe80e-f555-48b5-a705-7fd2425e3a01
+		summarizeBy: none
+		sourceColumn: UOM Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Number'
+		dataType: string
+		lineageTag: e130874a-a1b2-4fae-9a5b-a861be3a0463
+		summarizeBy: none
+		sourceColumn: Vendor Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intercompany
+		dataType: string
+		lineageTag: 3d24574f-ceab-4216-8519-8b90bcfe6aa3
+		summarizeBy: none
+		sourceColumn: Intercompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Reason Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: cc6245a5-7ec2-4183-8629-14bb8630b5b2
+		summarizeBy: count
+		sourceColumn: New Reason Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Reason'
+		dataType: string
+		lineageTag: 99630fd8-2a12-4a7c-a800-b6f9b98d42ef
+		summarizeBy: none
+		sourceColumn: New Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code Combination'
+		dataType: string
+		lineageTag: ca6399a4-5111-49d3-9aa0-18cdcd221426
+		summarizeBy: none
+		sourceColumn: Code Combination
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Division'
+		dataType: string
+		lineageTag: 0b097218-8f7a-4c27-b8df-4c4e48b9c81d
+		summarizeBy: none
+		sourceColumn: Sub Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		lineageTag: 8e48766e-a8ce-40c7-b085-fecfef873055
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: f20a8dd8-6c60-4b44-8528-06ecd5bdbc06
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KBD Flag'
+		dataType: string
+		lineageTag: ec6fff8f-7e91-4b1d-9d6f-ab0ce33b7736
+		summarizeBy: none
+		sourceColumn: KBD Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entity Groups'
+		dataType: string
+		lineageTag: b16092ee-5f41-4f9f-acdb-7ecfc83d867d
+		summarizeBy: none
+		sourceColumn: Entity Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ledger ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0affd92e-4f94-4263-b823-4c7671621504
+		summarizeBy: none
+		sourceColumn: Ledger ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: d005d5a1-ce88-4f69-94f3-c786a0ab7e60
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: double
+		lineageTag: 6d1796d2-ddd2-465a-8155-9ce2b7764c55
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Standard Price'
+		dataType: double
+		lineageTag: c7f44542-4eb2-446a-95fc-2f3aaaab30e3
+		summarizeBy: sum
+		sourceColumn: Unit Standard Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cust Registration Num'
+		dataType: string
+		lineageTag: 00139e43-4bf8-4fb2-be16-59f9e3fc7f0f
+		summarizeBy: none
+		sourceColumn: Cust Registration Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GL Date'
+		dataType: dateTime
+		formatString: DD-MM-YYYY
+		lineageTag: dabbc1dd-b608-48d3-94ff-72a2e8dda848
+		summarizeBy: none
+		sourceColumn: GL Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Bill To'
+		dataType: string
+		lineageTag: 8b598315-e7ee-4de5-824d-b2a4c2533f96
+		summarizeBy: none
+		sourceColumn: Bill To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Site Code'
+		dataType: string
+		lineageTag: 5e7b6779-8453-4f6d-a212-86a5c472485e
+		summarizeBy: none
+		sourceColumn: Vendor Site Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Trx ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf483a6-1d57-4b26-8ec6-2d41f8fc36d5
+		summarizeBy: count
+		sourceColumn: Customer Trx ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comm Type'
+		dataType: string
+		lineageTag: 1c0186b0-14e9-4da0-b998-0b2e8c1f5c92
+		summarizeBy: none
+		sourceColumn: Comm Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reconcilation Status'
+		dataType: string
+		lineageTag: 0bbfb9cc-3c1c-4c4e-b8f4-8a1ae36a21b2
+		summarizeBy: none
+		sourceColumn: Reconcilation Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entity Groups 2'
+		dataType: string
+		lineageTag: 5bef9f05-60ff-4bb7-869b-0c7ff99eb3f0
+		summarizeBy: none
+		sourceColumn: Entity Groups 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Qty'
+		dataType: double
+		lineageTag: 6b934f98-2345-46a8-bfc0-c608c3a26184
+		summarizeBy: sum
+		sourceColumn: Invoice Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Org Id'
+		dataType: string
+		lineageTag: 50f5573c-862b-42e2-a299-3e47fee2af5a
+		summarizeBy: none
+		sourceColumn: Org Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sd
+		dataType: string
+		lineageTag: 6c805747-1b54-4d58-9892-56bcfae94554
+		summarizeBy: none
+		sourceColumn: Sd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sd Name'
+		dataType: string
+		lineageTag: b410a626-bb04-418b-a6c3-34ce53a7111e
+		summarizeBy: none
+		sourceColumn: Sd Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: double
+		lineageTag: 8053abbe-ddd4-4b79-93a7-8dfa2f895251
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Gp'
+		dataType: double
+		lineageTag: adbe3bc7-7b3e-4a11-bec2-e7efb74e75d3
+		summarizeBy: sum
+		sourceColumn: Budget Gp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Ni'
+		dataType: double
+		lineageTag: 4226ccd9-1d47-4a43-84e9-886ad0e2cccc
+		summarizeBy: sum
+		sourceColumn: Budget Ni
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Amount Gp'
+		dataType: double
+		lineageTag: b83aae48-1c22-4cd0-b7d1-53642a7c93a5
+		summarizeBy: sum
+		sourceColumn: Amount Gp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Amount Ni'
+		dataType: double
+		lineageTag: 763e187a-ab13-47a4-a464-3006c9fcfb4a
+		summarizeBy: sum
+		sourceColumn: Amount Ni
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Account Channel'
+		dataType: string
+		lineageTag: 6c30838e-da0b-4888-b606-43c942a59086
+		summarizeBy: none
+		sourceColumn: Account Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: ea6ad762-62da-4c29-803e-52cfea515383
+		summarizeBy: none
+		sourceColumn: Customer Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Code'
+		dataType: string
+		lineageTag: 40e17ae0-c905-467f-93eb-983d879345c9
+		summarizeBy: none
+		sourceColumn: Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Number'
+		dataType: string
+		lineageTag: 6dce5509-23c4-4ea4-932f-144199dc3e68
+		summarizeBy: none
+		sourceColumn: Site Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified Item Code'
+		dataType: string
+		lineageTag: c5bcbf95-f2f8-40c8-b12b-a2a7c3ff0e4c
+		summarizeBy: none
+		sourceColumn: Modified Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified_Item_Code = IF(Fact_HC_Sales_Finance[Modified Item Code]=BLANK(),"X",Fact_HC_Sales_Finance[Modified Item Code] )
+		lineageTag: a70c458a-ac53-40d8-87dc-8b63daad7228
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KBD Status' = IF(Fact_HC_Sales_Finance[KBD Flag] ="N", "GROSS SALES",IF(Fact_HC_Sales_Finance[KBD Flag]="Y","KBD AMOUNT","NA" ))
+		lineageTag: 3ee1c10e-fa1d-4990-a056-0dcefc99093a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Class Code'
+		dataType: string
+		lineageTag: 1fdb25dd-871d-455d-bf9e-29b1cd354015
+		summarizeBy: none
+		sourceColumn: Customer Class Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: b8d53ad4-f06f-4ac8-bceb-a73af54f2360
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment'
+		dataType: string
+		lineageTag: 6849bb75-6d3f-4bdf-a2b2-5cdef0004430
+		summarizeBy: none
+		sourceColumn: Customer Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment 1'
+		dataType: string
+		lineageTag: b3d7b235-fa37-4d20-91a2-927b010659db
+		summarizeBy: none
+		sourceColumn: Customer Segment 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ENTITY GROUPS 2 2'
+		dataType: string
+		lineageTag: 934f41bf-cb5b-4d05-a818-b21d2cc1dc28
+		summarizeBy: none
+		sourceColumn: ENTITY GROUPS 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Channel'
+		dataType: string
+		lineageTag: 970f1b89-ebd6-444f-bf15-95c964bbb9a0
+		summarizeBy: none
+		sourceColumn: Business Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Group'
+		dataType: string
+		lineageTag: e1eb959d-44e9-4d8c-b451-61d3ec2eec08
+		summarizeBy: none
+		sourceColumn: Customer Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment 2' = If(Fact_HC_Sales_Finance[Customer Segment 1]="INSTALLMENTS","PRIVATE",Fact_HC_Sales_Finance[Customer Segment 1])
+		lineageTag: 0539c208-097c-4d60-9c43-77746b27e4ec
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment Group'
+		dataType: string
+		lineageTag: b771a38f-2b2e-4faa-868b-b9691275598b
+		summarizeBy: none
+		sourceColumn: Customer Segment Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Recognition Status'
+		dataType: string
+		lineageTag: 90187d3a-087f-4253-bd37-82896d0d7b52
+		summarizeBy: none
+		sourceColumn: Sales Recognition Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Delivery Status'
+		dataType: string
+		lineageTag: deaf7de8-d9e6-4fdc-b8dd-ab1b966849fc
+		summarizeBy: none
+		sourceColumn: Invoice Delivery Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_HC_Sales_Finance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)BUSINESS [Business],#(lf)COMM_TYPE [Comm Type],#(lf)CUSTOMER_CODE [Customer Code],#(lf)ENTITY Entity, #(lf)[MONTH] [Month], #(lf)[YEAR] [Year],#(lf)ORDER_TYPE [Order Type],#(lf)ORGANIZATION_CODE [Organization Code],#(lf)PURCHASING_CATEGORY#(tab)[Purchasing Category],#(lf)TRX_DATE [Trx Date],#(lf)TRX_NUMBER [Trx Number],#(lf)TRX_TYPE [Trx Type],#(lf)UOM_CODE [UOM Code],#(lf)VENDOR_NUMBER [Vendor Number],#(lf)INTERCOMPANY [Intercompany], #(lf)NEW_REASON_CODE [New Reason Code], #(lf)NEW_REASON [New Reason],#(lf)CODE_COMBINATION [Code Combination],#(lf)SUB_DIVISION [Sub Division],#(lf)SUB_CATEGORY [Sub Category],#(lf)ACCOUNT Account, #(lf)KBD_FLAG [KBD Flag],#(lf)RECONCILATION_STATUS#(tab)[Reconcilation Status],#(lf)ENTITY_GROUPS [Entity Groups],#(lf)ENTITY_GROUPS_2#(tab)[Entity Groups 2],#(lf)LEDGER_ID [Ledger ID],#(lf)AMOUNT#(tab)[Amount],#(lf)QUANTITY#(tab)[Quantity],#(lf)INVOICE_QTY#(tab)[Invoice Qty],#(lf)CUST_REGISTRATION_NUM#(tab)[Cust Registration Num],#(lf)GL_DATE#(tab)[GL Date],#(lf)BILL_TO#(tab)[Bill To],#(lf)VENDOR_SITE_CODE [Vendor Site Code],#(lf)ORG_ID#(tab)[Org Id],#(lf)UNIT_STANDARD_PRICE#(tab)[Unit Standard Price],#(lf)CUSTOMER_TRX_ID#(tab)[Customer Trx ID],#(lf)SD#(tab)[Sd],#(lf)SD_NAME#(tab)[Sd Name],#(lf)ITEM_CODE#(tab)[Item Code],#(lf)SITE_NUMBER [Site Number],#(lf)BUDGET#(tab)[Budget],#(lf)BUDGET_GP#(tab)[Budget Gp],#(lf)BUDGET_NI#(tab)[Budget Ni],#(lf)AMOUNT_GP#(tab)[Amount Gp],#(lf)AMOUNT_NI#(tab)[Amount Ni],#(lf)ACCOUNT_CHANNEL#(tab)[Account Channel],#(lf)MODIFIED_ITEM_CODE [Modified Item Code]#(lf),CUSTOMER_CLASS_CODE as [Customer Class Code]#(lf),CUSTOMER_NAME [Customer Name]#(lf),CUSTOMER_SEGMENT  as [Customer Segment]#(lf),CUSTOMER_SEGEMENT1  as [Customer Segment 1]#(lf),ENTITY_GROUPS_2 as [ENTITY GROUPS 2]#(lf), CUSTOMER_GROUP as [Customer Group]#(lf), CUSTOMER_SEGMENT_GROUP as [Customer Segment Group]#(lf), SALES_RECOGNITION_STATUS as [Sales Recognition Status]#(lf),INVOICE_DELIVERY_STATUS as [Invoice Delivery Status]#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All#(lf)"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Business", type text}, {"Trx Date", type date}, {"Ledger ID", type text}, {"GL Date", type date}}),
+				    Custom1 = Table.AddColumn(#"Changed Type", "Business Channel", each if [Customer Segment 1] = "GOVERNMENT" then "GOVERNMENT" else if [Customer Segment 1] = "PRIVATE" then "PRIVATE" else if [Customer Segment 1] = "INSTALLMENTS" then "PRIVATE" else if [Customer Segment 1] = "INDIRECT COGS" then "INDIRECT COGS" else "INDIRECT OVERHEAD"),
+				    #"Changed Type1" = Table.TransformColumnTypes(Custom1,{{"Business Channel", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

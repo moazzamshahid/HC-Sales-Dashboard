@@ -1,0 +1,33 @@
+table Dim_Vendor_Site
+	lineageTag: 2430f76c-206d-4114-a7bf-f8cbd47a0d08
+
+	column 'Vendor Site Code'
+		dataType: string
+		lineageTag: 5f4a06b2-9a34-40e8-ab33-ca129883aada
+		summarizeBy: none
+		sourceColumn: Vendor Site Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Site Number'
+		dataType: string
+		lineageTag: dd667e8b-cad3-43a2-9f70-52f4fb4136cc
+		summarizeBy: none
+		sourceColumn: Vendor Site Number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Vendor_Site = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)VENDOR_SITE_CODE [Vendor Site Code],#(lf)VENDOR_SITE_NUMBER [Vendor Site Number]#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All#(lf)where (VENDOR_SITE_NUMBER= 'U/VNDOR_SITE' and VENDOR_SITE_CODE = 'U/VNDOR_SITE_CODE') or  (VENDOR_SITE_NUMBER <> 'U/VNDOR_SITE' and VENDOR_SITE_CODE <> 'U/VNDOR_SITE_CODE')#(lf)"]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Vendor Site Code] <> "")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Vendor Site Code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

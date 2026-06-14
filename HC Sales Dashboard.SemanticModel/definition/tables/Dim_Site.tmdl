@@ -1,0 +1,112 @@
+table Dim_Site
+	lineageTag: 085de0b2-d61e-4706-abef-d8354a72ff0b
+
+	column 'Site Number'
+		dataType: string
+		lineageTag: 47aeab85-609f-44a9-b755-27ff07b08e9c
+		summarizeBy: none
+		sourceColumn: Site Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Name'
+		dataType: string
+		lineageTag: 9bb5dc60-76c7-4ab9-b6c7-454654347e85
+		summarizeBy: none
+		sourceColumn: Site Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Gln'
+		dataType: string
+		lineageTag: 18341d86-a128-45a2-8e56-78517a24faf7
+		summarizeBy: none
+		sourceColumn: Site Gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Nature'
+		dataType: string
+		lineageTag: 40cbad9e-7eeb-4f65-96f9-9bf3633c2c18
+		summarizeBy: none
+		sourceColumn: Site Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Sub Nature'
+		dataType: string
+		lineageTag: 8a15fc26-7c20-4b02-8a33-73cc35af2a26
+		summarizeBy: none
+		sourceColumn: Site Sub Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Type'
+		dataType: string
+		lineageTag: 9918e16f-c565-4ab8-803f-dfbc2e4f969b
+		summarizeBy: none
+		sourceColumn: Site Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Address'
+		dataType: string
+		lineageTag: f133b176-ed14-4e01-8312-a68dac3f4648
+		summarizeBy: none
+		sourceColumn: Site Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Town Or City'
+		dataType: string
+		lineageTag: 2f7580a3-b636-4447-9644-e48172d0a988
+		summarizeBy: none
+		sourceColumn: Town Or City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: be48a42c-f650-43ac-b6ea-3c33e47d64c4
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 0cd61311-9873-4edb-8945-1e39e04cccbe
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: 0f34a112-ecb0-4941-ab18-e68fb614e910
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segment 5 Desc'
+		dataType: string
+		lineageTag: 97e4a3b2-bce6-4d2d-89da-2de8615d5eae
+		summarizeBy: none
+		sourceColumn: Segment 5 Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Site = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)SITE_NUMBER [Site Number],#(lf)SITE_NAME [Site Name],#(lf)SITE_GLN [Site Gln],#(lf)SITE_NATURE [Site Nature],#(lf)SITE_SUB_NATURE [Site Sub Nature],#(lf)SITE_TYPE [Site Type],#(lf)SITE_ADDRESS [Site Address],#(lf)TOWN_OR_CITY [Town Or City],#(lf)SIZE [Size],#(lf)PROVINCE  Province,#(lf)COUNTRY_NAME [Country Name],#(lf)SEGMENT5_DESC [Segment 5 Desc]#(lf)#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Site Number", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

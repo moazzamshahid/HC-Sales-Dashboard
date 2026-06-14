@@ -1,0 +1,33 @@
+table Dim_InterCompany
+	lineageTag: e41e78de-acb4-45ef-a1e5-ab4395988533
+
+	column Intercompany
+		dataType: string
+		lineageTag: d14d2a40-0166-4bcf-9db0-2bdca26eb827
+		summarizeBy: none
+		sourceColumn: Intercompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intercompany Desc'
+		dataType: string
+		lineageTag: 7ee6b723-5d90-4ca5-899a-6c8c9a37fd26
+		summarizeBy: none
+		sourceColumn: Intercompany Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_InterCompany = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)INTERCOMPANY [Intercompany],#(lf)INTERCOMPANY_DESC [Intercompany Desc]#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Intercompany", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Intercompany] <> "") and ([Intercompany Desc] <> "Not Assigned"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

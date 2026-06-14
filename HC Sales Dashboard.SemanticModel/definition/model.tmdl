@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_HC_Sales_Finance","Dim_Business","Dim_Item","Dim_Vendor","Dim_InterCompany","Dim_Ledger","Dim_Site","_Measures","Dim_Vendor_Site","RLS_Finance"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","CopilotTooling","DevMode"]
+
+annotation __LastRPTime = 134247630155828354
+
+ref table Fact_HC_Sales_Finance
+ref table DateTableTemplate_56979a95-032a-45e1-832d-1db82efcb474
+ref table Dim_Business
+ref table Dim_Item
+ref table Dim_Vendor
+ref table Dim_InterCompany
+ref table Dim_Ledger
+ref table Dim_Site
+ref table _Measures
+ref table Dim_Calender
+ref table LocalDateTable_351142bf-5422-4e93-9788-97e4ea21aa11
+ref table LocalDateTable_2cca2c19-6efb-4028-93f8-d055a1a5e69b
+ref table Dim_Vendor_Site
+ref table 'TopBottom Selection'
+ref table Parameter
+ref table RLS_Finance
+ref table LocalDateTable_57f4ba13-5114-46f8-950e-576a79f47b83
+
+ref role RLS_Ledger
+
+ref cultureInfo en-US
+

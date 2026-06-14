@@ -1,0 +1,51 @@
+table Dim_Calender
+	lineageTag: 6fb21afc-92da-43b9-8f25-55a2f8555a30
+
+	column Date
+		formatString: DD-MM-YYYY
+		lineageTag: dac3cd2e-e826-4596-976c-98fd1b491914
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 44b502cc-e797-468d-b4a4-d52ba4145686
+			defaultHierarchy: LocalDateTable_351142bf-5422-4e93-9788-97e4ea21aa11.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Month Short' = FORMAT(Dim_Calender[Date],"MMM")
+		lineageTag: 9051f877-b299-4c0c-a59c-079121639575
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' = FORMAT(Dim_Calender[Date],"MM")
+		lineageTag: 965e055f-9746-47bd-b676-1a13bdd5c7d3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT(Dim_Calender[Date],"MMM YYYY" )
+		lineageTag: 3c3400cb-f357-43c2-a562-df507c5c7eaa
+		summarizeBy: none
+		sortByColumn: Year-Month(sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month(sort = FORMAT(Dim_Calender[Date],"YYYYMM" )
+		lineageTag: c81b5d59-1e1f-4a0d-b229-47b5cf269b77
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calender = calculated
+		mode: import
+		source = CALENDAR(DATE(2020,01,01),TODAY())
+
+	annotation PBI_Id = 06eb7eeee08d41e7a9681348b96b1001
+

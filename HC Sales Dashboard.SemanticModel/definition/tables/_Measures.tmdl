@@ -1,0 +1,300 @@
+table _Measures
+	lineageTag: ef70a96f-3764-4569-b7da-c9fdc37fff58
+
+	measure 'Total Revenue SR' = CALCULATE(SUM(Fact_HC_Sales_Finance[Amount]))
+		displayFolder: Base Measures
+		lineageTag: 0dff3ec4-956b-404a-a79e-06f2dcb40599
+
+		formatStringDefinition = ```
+				VAR v = SELECTEDMEASURE()
+				RETURN
+				SWITCH (
+				    TRUE(),
+				 
+				    ISBLANK ( v ),
+				        "#,##0.00",
+				 
+				    ABS ( v ) >= 1000000000,
+				        "#,##0,,,.0""bn""",
+				 
+				    ABS ( v ) >= 1000000,
+				        "#,##0,,.0""M""",
+				 
+				    ABS ( v ) >= 1000,
+				        "#,##0,.00""K""",
+				 
+				    "#,##0.00"
+				)
+				```
+
+	measure 'Quantity / Units' = CALCULATE(SUM(Fact_HC_Sales_Finance[Invoice Qty]))
+		displayFolder: Base Measures
+		lineageTag: 8552b860-f299-44de-b2c3-e89134759943
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'No of Items' = CALCULATE(DISTINCTCOUNT(Fact_HC_Sales_Finance[Modified_Item_Code]))
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 941fa799-7f82-4256-8e26-8d400b7acaf6
+
+	measure 'No of Vendors' = CALCULATE(DISTINCTCOUNT(Fact_HC_Sales_Finance[Vendor Number]))
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: ea7244bd-1c15-4a95-9f25-3960b7369188
+
+	measure 'Total Revenue LY' = CALCULATE([Total Revenue SR], DATEADD(Dim_Calender[Date],-1,YEAR))
+		displayFolder: Time Intelligence
+		lineageTag: 7d21273c-07b8-46b8-8dab-a1ac708f0515
+
+		formatStringDefinition = ```
+				VAR v = SELECTEDMEASURE()
+				RETURN
+				SWITCH (
+				    TRUE(),
+				 
+				    ISBLANK ( v ),
+				        "#,##0.00",
+				 
+				    ABS ( v ) >= 1000000000,
+				        "#,##0,,,.0""bn""",
+				 
+				    ABS ( v ) >= 1000000,
+				        "#,##0,,.0""M""",
+				 
+				    ABS ( v ) >= 1000,
+				        "#,##0,.0""K""",
+				 
+				    "#,##0.00"
+				)
+				```
+
+	measure 'Quanitity LY' = CALCULATE([Quantity / Units], DATEADD(Dim_Calender[Date],-1,YEAR))
+		displayFolder: Time Intelligence
+		lineageTag: e153e54d-8570-4048-8a04-cfeda17873fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Items LY' = CALCULATE([No of Items], DATEADD(Dim_Calender[Date],-1,YEAR))
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: 4687ae15-6659-4432-bedb-cda87a62702c
+
+	measure 'Vendors LY' = CALCULATE([No of Vendors], DATEADD(Dim_Calender[Date],-1,YEAR))
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: abcca9a1-ce09-4484-9776-9014710ed82b
+
+	measure 'No of Customers' = CALCULATE(DISTINCTCOUNT(Fact_HC_Sales_Finance[Customer Code]))
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 8ed1ba32-0f30-4804-bb77-74d846ce94e8
+
+	measure 'Customers LY' = CALCULATE([No of Customers], DATEADD(Dim_Calender[Date],-1,YEAR))
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: 403e76c0-518e-4703-a868-e766d7ee6959
+
+	measure 'Total Budget' = CALCULATE(-1*SUM(Fact_HC_Sales_Finance[Budget]))
+		formatString: 0.0
+		displayFolder: Base Measures
+		lineageTag: 47e85ad2-2322-41b4-ab47-8df36012df46
+
+	measure 'Total Budget LY' = CALCULATE([Total Budget],DATEADD(Dim_Calender[Date],-1,YEAR) )
+		formatString: 0
+		displayFolder: Time Intelligence
+		lineageTag: 3b31821b-e6b5-42af-bcac-fe4ba938f78f
+
+	measure 'Customers YoY %' = DIVIDE([No of Customers]-[Customers LY],[Customers LY])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: YoY %
+		lineageTag: 85fa0fbe-e1db-4b96-b689-bc81ba2d71c3
+
+	measure 'Items YoY %' = DIVIDE([No of Items]-[Items LY],[Items LY])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: YoY %
+		lineageTag: 194b1239-7219-4364-87bd-3f0c0678592c
+
+	measure 'Revemue YoY %' = DIVIDE([Total Revenue SR]-[Total Revenue LY],[Total Revenue LY])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: YoY %
+		lineageTag: 196654ec-0777-4074-817f-2dbedd073fe8
+
+	measure 'Quantity YoY %' = DIVIDE([Quantity / Units]-[Quanitity LY],[Quanitity LY])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: YoY %
+		lineageTag: 8e2f3fbe-f3f4-44d9-b8a9-27a68cfe5a31
+
+	measure 'Vendors YoY %' = DIVIDE([No of Vendors]-[Vendors LY],[Vendors LY])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: YoY %
+		lineageTag: 464a2b52-15ee-4bc9-956f-59e2e9be8892
+
+	measure 'Budget %' = ```
+			DIVIDE([Total Revenue SR],[Total Budget]) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3897a7d2-c6fc-4df2-9685-d46fa9f8475c
+
+	measure Amount = [Total Revenue SR]
+		lineageTag: 74407082-d8a2-49eb-b5b2-305aa30e5495
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue(Allexcept Date)' = ```
+			
+			    CALCULATE(
+			        [Total Revenue SR],
+			        ALL(Fact_HC_Sales_Finance),
+			        ALL(Dim_Site),
+			        KEEPFILTERS(Dim_Calender)   -- keep filter on the Date dimension instead
+			    )
+			```
+		lineageTag: f5ee6f21-4be1-48f0-8e29-b2a057509006
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% of Revenue' = DIVIDE([Total Revenue SR],[Total Revenue(Allexcept Date)] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7f83da43-d764-4c33-95fc-f854dfdf909d
+
+	measure Revenue_format = ```
+			
+			 VAR Value_ = [Total Revenue SR]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ABS(Value_) >= 1000000000, FORMAT(Value_ / 1000000000, "0.0") & "B",
+			    ABS(Value_)= 1000000,    FORMAT(Value_ / 1000000,    "0.0") & "M",
+			    ABS(Value_)= 1000,       FORMAT(Value_ / 1000,       "0.0") & "K",
+			    FORMAT(ABS(Value_),        "0,00")
+			) 
+			```
+		lineageTag: 1b921490-a0ca-4c30-84db-407004560d64
+
+	measure 'Is Selected Business' = ```
+			
+			VAR SelectedN = 
+			    SELECTEDVALUE(Parameter[Parameter])   -- default 10 if nothing selected
+			
+			VAR SelectedMode = 
+			    SELECTEDVALUE('TopBottom Selection'[Selection], "Top")
+			-- Calculate total revenue per Business Name (ignoring row context of Division/Channel)
+			VAR BusinessRanked =
+			    ADDCOLUMNS(
+			        ALL(Dim_Business[Business Name]),
+			        "@TotalRevenue",
+			            CALCULATE(
+			                [Total Revenue SR],
+			                ALL(Fact_HC_Sales_Finance[Entity Groups 2]),
+			                ALL('Fact_HC_Sales_Finance'[Customer Segment 2])
+			            )
+			    )
+			    -- Apply ROWNUMBER on top of that table
+			VAR BusinessWithRowNum =
+			    ADDCOLUMNS(
+			        BusinessRanked,
+			        "@RowNum",
+			            IF(
+			                SelectedMode = "Top",
+			                ROWNUMBER(
+			                    BusinessRanked,
+			                    ORDERBY([@TotalRevenue], DESC)
+			                ),
+			                ROWNUMBER(
+			                    BusinessRanked,
+			                    ORDERBY([@TotalRevenue], ASC)
+			                )
+			            )
+			    )
+			
+			    -- Get the row number for the current Business Name in context
+			VAR CurrentBusiness = SELECTEDVALUE('Dim_Business'[Business Name])
+			
+			VAR CurrentRowNum =
+			    MAXX(
+			        FILTER(BusinessWithRowNum, [Business Name] = CurrentBusiness),
+			        [@RowNum]
+			    )
+			
+			RETURN
+			    IF(CurrentRowNum <= SelectedN, 1, 0)
+			
+			```
+		formatString: 0
+		lineageTag: b904632a-9583-4ba8-a5e0-6ad4a23a3ccd
+
+	measure 'Business Rank Global' = ```
+			
+			VAR SelectedMode = SELECTEDVALUE('TopBottom Selection'[Selection], "Top")
+			
+			-- Calculate total revenue per Business Name (ignoring row context of Division/Channel)
+			VAR RankTable = 
+			    ADDCOLUMNS(
+			        ALL('Dim_Business'[Business Name]),
+			        "@TotalRevenue", CALCULATE( [Total Revenue SR], ALL('Fact_HC_Sales_Finance'[Entity Groups 2]), ALL('Fact_HC_Sales_Finance'[Business Channel]))
+			    )
+			
+			VAR CurrentBusiness = SELECTEDVALUE('Dim_Business'[Business Name])
+			
+			VAR CurrentRevenue = 
+			    CALCULATE(
+			        [Total Revenue SR],
+			       ALL('Fact_HC_Sales_Finance'[Entity Groups 2]), ALL('Fact_HC_Sales_Finance'[Business Channel])
+			    )
+			
+			VAR RankDesc = 
+			    RANKX(RankTable, [@TotalRevenue], CurrentRevenue, DESC, DENSE)
+			
+			VAR RankAsc = 
+			    RANKX(RankTable, [@TotalRevenue], CurrentRevenue, ASC, DENSE)
+			
+			RETURN
+			    IF(
+			        SelectedMode = "Top",
+			        RankDesc,
+			        RankAsc
+			    )
+			```
+		formatString: 0
+		lineageTag: e496b0c9-9fbd-4f48-aced-f70f74681255
+
+	measure 'Revenue (TopN Filtered)' =
+			
+			
+			VAR IsBusinessLevel = ISINSCOPE('Dim_Business'[Business Name])
+			
+			RETURN
+			    IF(
+			        IsBusinessLevel,
+			        -- At business column level: apply Top N filter
+			        IF(
+			            [Is Selected Business] = 1,
+			            [Total Revenue SR],
+			            BLANK()
+			        ),
+			        -- At total level: sum only the selected businesses
+			        CALCULATE(
+			            [Total Revenue SR],
+			            FILTER(
+			                ALL('Dim_Business'[Business Name]),
+			                [Is Selected Business] = 1
+			            )
+			        )
+			    )
+		lineageTag: f7de15dd-0cd9-4106-aafa-32c1201252e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+table Dim_Vendor
+	lineageTag: a88396ff-81aa-4ee8-98b2-2aa68284fa93
+
+	column 'Vendor Number'
+		dataType: string
+		lineageTag: e5af43ac-9ac4-4e61-8917-6d4052069101
+		summarizeBy: none
+		sourceColumn: Vendor Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Name'
+		dataType: string
+		lineageTag: b0fd0c46-4af4-4657-9d0b-af3c1df63fff
+		summarizeBy: none
+		sourceColumn: Vendor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Vendor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)VENDOR_NAME [Vendor Name], #(lf)VENDOR_NUMBER [Vendor Number]#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All#(lf)where (VENDOR_NUMBER= 'U/VENDORNUM' and VENDOR_NAME = 'U/VENDOR') or  (VENDOR_NUMBER <> 'U/VENDORNUM' and VENDOR_NAME <> 'U/VENDOR')"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Vendor Number", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Vendor Number] <> ""))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

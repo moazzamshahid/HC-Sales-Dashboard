@@ -1,0 +1,23 @@
+role RLS_Ledger
+	modelPermission: read
+
+	tablePermission Dim_Ledger =
+			VAR CurrentUser = USERPRINCIPALNAME()
+			VAR UserRows = FILTER('RLS_Finance', 'RLS_Finance'[Username] = CurrentUser)
+			VAR UserExists = NOT ISEMPTY(UserRows)
+			VAR FullAccessGrant = FILTER(UserRows, ISBLANK('RLS_Finance'[Ledger_Key]))
+			VAR SpecificKeys = SELECTCOLUMNS(FILTER(UserRows, NOT ISBLANK('RLS_Finance'[Ledger_Key])), "Key", 'RLS_Finance'[Ledger_Key])
+			
+			RETURN
+			IF (
+			    UserExists,
+			    IF (
+			        NOT ISEMPTY(FullAccessGrant),
+			        TRUE(),
+			        'Dim_Ledger'[Ledger ID] IN SpecificKeys
+			    ),
+			    FALSE() -- Strict: User not in table sees nothing
+			)
+
+	annotation PBI_Id = a2abf671abf04ea19bc06427fd20c8f4
+

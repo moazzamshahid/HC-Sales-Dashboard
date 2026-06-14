@@ -1,0 +1,52 @@
+relationship AutoDetected_3ed58142-e0d1-4062-ab60-2c8e8fd6d1c3
+	toCardinality: many
+	fromColumn: Fact_HC_Sales_Finance.'Vendor Number'
+	toColumn: Dim_Vendor.'Vendor Number'
+
+relationship AutoDetected_d6ddae7e-c2d6-47e2-9ef4-143be9b8229e
+	fromColumn: Fact_HC_Sales_Finance.Intercompany
+	toColumn: Dim_InterCompany.Intercompany
+
+relationship 08cf4bc7-b5a4-cac0-537c-a4cb425b192a
+	toCardinality: many
+	fromColumn: Fact_HC_Sales_Finance.Business
+	toColumn: Dim_Business.Business
+
+relationship 03a48904-2b93-8e06-fed6-c082946950be
+	fromColumn: Fact_HC_Sales_Finance.'Ledger ID'
+	toColumn: Dim_Ledger.'Ledger ID'
+
+relationship 44b502cc-e797-468d-b4a4-d52ba4145686
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Calender.Date
+	toColumn: LocalDateTable_351142bf-5422-4e93-9788-97e4ea21aa11.Date
+
+relationship AutoDetected_a08ca265-6f76-414d-af51-cced337c7bde
+	fromColumn: Fact_HC_Sales_Finance.'Item Code'
+	toColumn: Dim_Item.'Item Code'
+
+relationship AutoDetected_a495b453-4ab9-4081-84ae-731343f744c2
+	toCardinality: many
+	fromColumn: Fact_HC_Sales_Finance.'Site Number'
+	toColumn: Dim_Site.'Site Number'
+
+relationship f578270c-9c95-4f3e-8f21-063bf8bb584d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_HC_Sales_Finance.'Trx Date'
+	toColumn: LocalDateTable_2cca2c19-6efb-4028-93f8-d055a1a5e69b.Date
+
+relationship 0e930106-e594-4135-ca06-65b8b5980eff
+	fromColumn: Fact_HC_Sales_Finance.'GL Date'
+	toColumn: Dim_Calender.Date
+
+relationship 1ecd5f99-fbc6-417d-878f-7308c4d99339
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RLS_Finance.Addition_Date
+	toColumn: LocalDateTable_57f4ba13-5114-46f8-950e-576a79f47b83.Date
+
+relationship 847991c0-d4f0-32fc-4ef1-2f86f50a985c
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: RLS_Finance.LEDGER_NAME
+	toColumn: Dim_Ledger.'Ledger Name'
+

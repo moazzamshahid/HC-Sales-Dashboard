@@ -1,0 +1,36 @@
+table Dim_Ledger
+	lineageTag: 4929ef28-76dc-4d70-9dbc-156a55e16ae8
+
+	column 'Ledger ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0caf7d1a-6079-46ea-9dd4-070cd5ce8efe
+		summarizeBy: none
+		sourceColumn: Ledger ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ledger Name'
+		dataType: string
+		lineageTag: 3b7c63cb-5306-452e-a8f2-4690db9fd9ab
+		summarizeBy: none
+		sourceColumn: Ledger Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Ledger = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("u4ueqzpxi2ruzmb2sxhqgvpaly-ydzbwatw6bjejfys5k3m4ttihe.datawarehouse.fabric.microsoft.com", "WH_TamerProd", [Query="select#(lf)Distinct #(lf)LEDGER_ID [Ledger ID],#(lf)LEDGER_NAME [Ledger Name]#(lf)#(lf)from #(lf)dbo.Fact_HC_Sales_Finance_All"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Ledger ID", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"Ledger ID"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

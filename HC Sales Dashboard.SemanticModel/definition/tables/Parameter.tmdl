@@ -1,0 +1,26 @@
+table Parameter
+	lineageTag: 7ae0e07b-e789-49f4-90b6-a609284278a5
+
+	measure 'Parameter Value' = SELECTEDVALUE('Parameter'[Parameter])
+		formatString: 0
+		lineageTag: 978c4661-78ae-4192-a13d-294e1011927c
+
+	column Parameter
+		formatString: 0
+		lineageTag: d60d1e6e-1727-40c2-9c7f-00e216a27b03
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Parameter = calculated
+		mode: import
+		source = GENERATESERIES(5, 99, 1)
+
+	annotation PBI_Id = 2a4ba6b6ce774a01a33d5a81ce25d04b
+

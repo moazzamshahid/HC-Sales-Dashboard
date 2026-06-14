@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HC Sales Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "69e2c1da-9595-4776-aaa6-64832e9a9634"
+  }
+}
